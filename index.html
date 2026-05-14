@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donor App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <h1>Blood Donor App</h1>
+
+  <input type="text" placeholder="Username">
+  <input type="password" placeholder="Password">
+
+  <button class="btn-red" onclick="login()">LOGIN</button>
+
+  <p>New user? <span onclick="showSignup()">Sign Up</span></p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupPage" class="hidden">
+  <h1>Create Account</h1>
+
+  <input type="text" placeholder="Username">
+  <input type="password" placeholder="Password">
+
+  <button class="btn-black" onclick="signup()">CREATE</button>
+  <button class="btn-red" onclick="backToLogin()">BACK</button>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="hidden">
+  <h1>WELCOME</h1>
+
+  <button class="btn-red" onclick="showDonor()">DONOR</button>
+  <button class="btn-black" onclick="showRequester()">REQUESTER</button>
+  <button class="btn-red" onclick="logout()">LOGOUT</button>
+</div>
+
+<!-- DONOR -->
+<div id="donorPage" class="hidden">
+
+  <h2>DONOR</h2>
+
+  <div class="photoBox">Upload Photo</div>
+  <input type="file">
+
+  <input type="text" placeholder="Name">
+  <input type="number" placeholder="Age">
+  <input type="text" placeholder="Gender">
+  <input type="text" placeholder="Blood Group">
+  <input type="text" placeholder="Phone">
+  <input type="text" placeholder="Address">
+
+  <input type="text" placeholder="Aadhar Number">
+  <div class="photoBox">Medical Certificate Photo</div>
+  <input type="file">
+
+  <input type="text" placeholder="Smoking / Alcohol Habits">
+  <input type="number" placeholder="Days since last donation">
+
+  <button class="btn-black" onclick="showRequests()">VIEW REQUESTS</button>
+  <button class="btn-red" onclick="goHome()">BACK</button>
+
+</div>
+
+<!-- REQUEST PAGE (LIST) -->
+<div id="requestPage" class="hidden">
+
+  <h2>REQUESTS</h2>
+
+  <div class="card">
+    Rahul - O+ - Apollo Hospital - Emergency Surgery
+    <button class="btn-red" onclick="acceptRequest('Rahul')">ACCEPT</button>
+  </div>
+
+  <div class="card">
+    Priya - B+ - Care Hospital - Accident Case
+    <button class="btn-red" onclick="acceptRequest('Priya')">ACCEPT</button>
+  </div>
+
+  <button class="btn-black" onclick="goHome()">BACK</button>
+
+</div>
+
+<!-- REQUESTER -->
+<div id="requesterPage" class="hidden">
+
+  <h2>REQUESTER</h2>
+
+  <button class="btn-red" onclick="showRequestForm()">REQUEST FORM</button>
+  <button class="btn-black" onclick="showAccepted()">ACCEPTED DONORS</button>
+  <button class="btn-red" onclick="goHome()">BACK</button>
+
+  <div id="requestForm">
+
+    <input type="text" placeholder="Patient Name">
+    <input type="text" placeholder="Hospital Name">
+    <input type="text" placeholder="Emergency Type">
+    <input type="number" placeholder="Blood Units">
+    <input type="text" placeholder="Contact">
+
+    <div class="photoBox">Upload Patient Photo</div>
+    <input type="file">
+
+    <div class="photoBox">Medical Certificate Photo</div>
+    <input type="file">
+
+    <button class="btn-red" onclick="submitRequest()">SUBMIT</button>
+
+  </div>
+
+  <div id="acceptedBox" class="hidden">
+    <div class="card">Arjun → O+ → ACCEPTED</div>
+    <div class="card">Sneha → B+ → ON THE WAY</div>
+  </div>
+
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certificatePage" class="hidden">
+
+  <div class="certificate">
+
+    <h2>GOVERNMENT OF INDIA</h2>
+    <div class="stamp">GOVT STAMP</div>
+
+    <h1>APPRECIATION CERTIFICATE</h1>
+
+    <p>This is to certify that</p>
+    <h2 id="donorName">DONOR NAME</h2>
+
+    <p>has successfully donated blood and saved lives.</p>
+
+    <p>We appreciate your noble contribution.</p>
+
+  </div>
+
+  <button class="btn-red" onclick="goHome()">FINISH</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
